@@ -119,7 +119,7 @@ class WERScorer(VizSeqScorer):
                 cur_sent_scores = [sent_scores[i] for i in indices]
                 cur_sent_lens = [sent_lens[i] for i in indices]
                 n_incorrect = np.sum([s * l for s, l in zip(cur_sent_scores, cur_sent_lens)])
-                group_scores[t] = n_incorrect / np.sum(sent_lens)
+                group_scores[t] = n_incorrect / np.sum(cur_sent_lens)
 
         return VizSeqScore.make(
             corpus_score=corpus_score, sent_scores=sent_scores, group_scores=group_scores
