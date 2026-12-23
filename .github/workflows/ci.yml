@@ -37,7 +37,12 @@ jobs:
         # PYSEC-2026-3740 affects NLTK model-artifact APIs that VizSeq does not
         # use, and no patched NLTK release is available yet. Keep this scoped
         # exception until upstream publishes one.
-        run: pip-audit --ignore-vuln PYSEC-2026-3740
+        # VizSeq does not use Pillow ImageMath division or modulo. Remove
+        # this exception when a patched Pillow release is available.
+        run: >-
+          pip-audit
+          --ignore-vuln PYSEC-2026-3740
+          --ignore-vuln CVE-2026-137940
 
   test:
     needs: lint
